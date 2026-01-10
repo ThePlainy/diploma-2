@@ -78,6 +78,36 @@ public class UserCreationTests {
                 .body("message", is("Email, password and name are required fields"));
     }
 
+    @Test
+    @DisplayName("Пользователь не создается без поля email POST /api/auth/register")
+    public void userShouldNotBeCreatedWithoutEmailField(){
+        user.withEmail(null);
+        userStep.createUser(user).then()
+                .statusCode(SC_FORBIDDEN)
+                .body("success", is(false))
+                .body("message", is("Email, password and name are required fields"));
+    }
+
+    @Test
+    @DisplayName("Пользователь не создается без поля пароля POST /api/auth/register")
+    public void userShouldNotBeCreatedWithoutPasswordField(){
+        user.withPassword(null);
+        userStep.createUser(user).then()
+                .statusCode(SC_FORBIDDEN)
+                .body("success", is(false))
+                .body("message", is("Email, password and name are required fields"));
+    }
+
+    @Test
+    @DisplayName("Пользователь не создается без поля имени POST /api/auth/register")
+    public void userShouldNotBeCreatedWithoutNameField(){
+        user.withName(null);
+        userStep.createUser(user).then()
+                .statusCode(SC_FORBIDDEN)
+                .body("success", is(false))
+                .body("message", is("Email, password and name are required fields"));
+    }
+
     @After
     public void teardown(){
         userStep.deleteUser(user);
